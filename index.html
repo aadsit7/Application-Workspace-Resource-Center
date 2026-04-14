@@ -291,7 +291,9 @@ const SECTIONS=[
   {id:'integrations',num:6,tier:'Advanced',label:'Integrations & API',desc:'OData feeds, Power BI dashboards, REST API, connectors, and external system integration.',keys:['SEC-005','SEC005','Integrations','integrations','API','OData']},
   {id:'operations',num:7,tier:'Advanced',label:'Operations & Troubleshooting',desc:'Day-2 operations, monitoring, known issues, agent health, and escalation patterns.',keys:['SEC-006','SEC006','Operations','operations','Troubleshooting','troubleshooting','Known Issues']}
 ];
-const ST={sheetId:localStorage.getItem('aw_sheetId')||'',apiKey:localStorage.getItem('aw_apiKey')||'',gids:JSON.parse(localStorage.getItem('aw_gids')||'{}'),done:JSON.parse(localStorage.getItem('aw_done')||'{}'),data:{}};
+const DEFAULT_SHEET_ID='1CH5ZxHTY-NhyPZcJNzMWITUHQoyfYdkoWRGgqbFydW4';
+const DEFAULT_GIDS={masterIndex:'1232145127',sections:'1901798769',subsections:'1363579014',contentModules:'1200679567',learningObjectives:'1611142340',exercises:'788615406',certification:'880715266',flows:'2042387022',decisions:'23184259',gaps:'114363570'};
+const ST={sheetId:localStorage.getItem('aw_sheetId')||DEFAULT_SHEET_ID,apiKey:localStorage.getItem('aw_apiKey')||'',gids:Object.assign({},DEFAULT_GIDS,JSON.parse(localStorage.getItem('aw_gids')||'{}')),done:JSON.parse(localStorage.getItem('aw_done')||'{}'),data:{}};
 
 function nav(s){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-i').forEach(n=>n.classList.remove('active'));const p=document.getElementById('p-'+s);if(p)p.classList.add('active');const n=document.querySelector('.nav-i[data-s="'+s+'"]');if(n)n.classList.add('active');document.getElementById('sidebar').classList.remove('open');window.scrollTo(0,0)}
 function filterTbl(id,q){const t=document.getElementById(id);if(!t)return;t.querySelectorAll('tbody tr').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none'})}
