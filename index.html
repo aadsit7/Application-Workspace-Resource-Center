@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Workspace — Partner Technical Enablement Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   RECAST SOFTWARE — BRAND TOKENS
+   ========================================================= */
+:root {
+  /* Primary */
+  --rc-blue:        #0000CC;
+  --rc-cyan:        #00BFFF;
+  --rc-white:       #FFFFFF;
+  /* Text */
+  --rc-dark:        #1A1A2E;
+  --rc-gray:        #4A4A5A;
+  --rc-muted-blue:  #AABBEE;
+  /* Surfaces */
+  --rc-light-gray:  #F0F0F6;
+  --rc-row-tint:    #FAFAFE;
+  --rc-quote-bg:    #F6F8FF;
+  /* Semantic */
+  --rc-red:         #CC2222;
+  --rc-green:       #0F7A3F;
+  --rc-amber:       #CC8800;
+  --rc-coral:       #E07050;
+  /* Decorative */
+  --rc-dec-blue:    #2222DD;
+  /* Derived */
+  --rc-blue-90:     rgba(0,0,204,0.9);
+  --rc-blue-hover:  #0000AA;
+  --rc-cyan-hover:  #00A8E0;
+  --rc-sidebar-w:   280px;
+  --rc-header-h:    64px;
+  --rc-radius:      6px;
+  --rc-transition:  0.2s ease;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--rc-gray);
+  background: var(--rc-light-gray);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   GLOBAL HEADER
+   ========================================================= */
+.header {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--rc-header-h);
+  background: var(--rc-blue);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+  z-index: 1000;
+  overflow: hidden;
+}
+.header::before,
+.header::after {
+  content: '+';
+  position: absolute;
+  font-size: 18px;
+  color: var(--rc-dec-blue);
+  font-weight: 700;
+  opacity: 0.5;
+}
+.header::before { top: 8px; right: 160px; }
+.header::after  { bottom: 6px; right: 320px; }
+.header-left { display: flex; align-items: center; gap: 20px; }
+.logo {
+  font-size: 20px; font-weight: 800; color: var(--rc-white);
+  letter-spacing: -0.5px;
+}
+.logo span { font-weight: 400; font-size: 11px; color: var(--rc-cyan); margin-left: 4px; letter-spacing: 1px; text-transform: uppercase; }
+.header-title {
+  font-size: 14px; font-weight: 500; color: var(--rc-muted-blue);
+  padding-left: 20px;
+  border-left: 1px solid rgba(170,187,238,0.3);
+}
+.header-right { display: flex; align-items: center; gap: 16px; }
+.connection-badge {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.1);
+  color: var(--rc-muted-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.connection-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--rc-red);
+  transition: background var(--rc-transition);
+}
+.connection-dot.connected { background: var(--rc-green); }
+.btn-connect {
+  background: var(--rc-cyan);
+  color: var(--rc-white);
+  border: none;
+  padding: 6px 16px;
+  border-radius: var(--rc-radius);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--rc-transition);
+}
+.btn-connect:hover { background: var(--rc-cyan-hover); }
+
+/* =========================================================
+   SIDEBAR NAVIGATION
+   ========================================================= */
+.sidebar {
+  position: fixed;
+  top: var(--rc-header-h);
+  left: 0;
+  bottom: 0;
+  width: var(--rc-sidebar-w);
+  background: var(--rc-white);
+  border-right: 1px solid #E0E0EA;
+  overflow-y: auto;
+  z-index: 900;
+  padding: 16px 0;
+  transition: transform 0.3s ease;
+}
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rc-muted-blue);
+  padding: 16px 20px 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--rc-gray);
+  cursor: pointer;
+  transition: all var(--rc-transition);
+  border-left: 3px solid transparent;
+  text-decoration: none;
+}
+.nav-item:hover {
+  background: var(--rc-light-gray);
+  color: var(--rc-dark);
+}
+.nav-item.active {
+  background: var(--rc-quote-bg);
+  color: var(--rc-blue);
+  border-left-color: var(--rc-cyan);
+  font-weight: 600;
+}
+.nav-icon {
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.nav-badge {
+  margin-left: auto;
+  background: var(--rc-light-gray);
+  color: var(--rc-gray);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+.nav-item.active .nav-badge { background: rgba(0,0,204,0.1); color: var(--rc-blue); }
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+.main {
+  margin-left: var(--rc-sidebar-w);
+  margin-top: var(--rc-header-h);
+  padding: 32px;
+  min-height: calc(100vh - var(--rc-header-h));
+}
+
+/* Section panels */
+.section-panel { display: none; }
+.section-panel.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Page header per section */
+.page-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--rc-coral);
+}
+.page-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--rc-dark);
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+.page-header p {
+  font-size: 14px;
+  color: var(--rc-gray);
+  max-width: 640px;
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--rc-white);
+  border-radius: var(--rc-radius);
+  border: 1px solid #E0E0EA;
+  padding: 24px;
+  transition: all var(--rc-transition);
+}
+.card:hover { border-color: var(--rc-cyan); box-shadow: 0 4px 16px rgba(0,0,204,0.06); }
+.card-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px;
+}
+.card-icon {
+  width: 40px; height: 40px;
+  background: var(--rc-blue);
+  color: var(--rc-white);
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--rc-radius);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.card-title { font-size: 15px; font-weight: 700; color: var(--rc-dark); }
+.card-desc { font-size: 13px; color: var(--rc-gray); line-height: 1.5; }
+
+/* Stat row */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--rc-white);
+  border-radius: var(--rc-radius);
+  border: 1px solid #E0E0EA;
+  padding: 20px;
+  text-align: center;
+}
+.stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--rc-blue);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 11px; font-weight: 600; color: var(--rc-gray); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Tables */
+.data-table-wrap {
+  background: var(--rc-white);
+  border-radius: var(--rc-radius);
+  border: 1px solid #E0E0EA;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.data-table-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #E0E0EA;
+  background: var(--rc-row-tint);
+}
+.data-table-toolbar h3 {
+  font-size: 13px; font-weight: 700; color: var(--rc-dark);
+}
+.search-input {
+  padding: 6px 12px;
+  border: 1px solid #DDD;
+  border-radius: var(--rc-radius);
+  font-family: inherit;
+  font-size: 12px;
+  width: 220px;
+  outline: none;
+  transition: border var(--rc-transition);
+}
+.search-input:focus { border-color: var(--rc-cyan); }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table thead th {
+  background: var(--rc-light-gray);
+  color: var(--rc-dark);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #E0E0EA;
+  position: sticky; top: 0;
+}
+.data-table tbody tr { border-bottom: 1px solid #F0F0F6; }
+.data-table tbody tr:nth-child(even) { background: var(--rc-row-tint); }
+.data-table tbody tr:hover { background: var(--rc-quote-bg); }
+.data-table tbody td { padding: 10px 14px; color: var(--rc-gray); }
+
+/* Status badges */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.badge-draft { background: #FFF3E0; color: var(--rc-amber); }
+.badge-ready { background: #E8F5E9; color: var(--rc-green); }
+.badge-gap   { background: #FFEBEE; color: var(--rc-red); }
+.badge-inprogress { background: #E3F2FD; color: var(--rc-blue); }
+.badge-tier1 { background: var(--rc-blue); color: var(--rc-white); }
+.badge-tier2 { background: var(--rc-cyan); color: var(--rc-white); }
+.badge-tier3 { background: var(--rc-gray); color: var(--rc-white); }
+
+/* Priority markers */
+.priority-dot {
+  width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+}
+.priority-1 { background: var(--rc-red); }
+.priority-2 { background: var(--rc-amber); }
+.priority-3 { background: var(--rc-cyan); }
+
+/* Callout blocks */
+.callout {
+  background: var(--rc-quote-bg);
+  border-left: 3px solid var(--rc-cyan);
+  padding: 16px 20px;
+  border-radius: 0 var(--rc-radius) var(--rc-radius) 0;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--rc-dark);
+}
+.callout.warn { border-left-color: var(--rc-amber); background: #FFFBF0; }
+.callout.risk { border-left-color: var(--rc-red); background: #FFF5F5; }
+.callout.success { border-left-color: var(--rc-green); background: #F0FAF4; }
+
+/* Password gate */
+.settings-lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+}
+.settings-lock .lock-icon {
+  width: 72px; height: 72px;
+  background: var(--rc-blue);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  color: var(--rc-white);
+  margin-bottom: 20px;
+}
+.settings-lock h2 {
+  font-size: 20px; font-weight: 700; color: var(--rc-dark);
+  margin-bottom: 6px;
+}
+.settings-lock p {
+  font-size: 13px; color: var(--rc-gray);
+  margin-bottom: 24px;
+  text-align: center;
+  max-width: 380px;
+}
+.settings-lock .pw-row {
+  display: flex; gap: 8px; align-items: center;
+}
+.settings-lock .pw-input {
+  padding: 10px 14px;
+  border: 2px solid #DDD;
+  border-radius: var(--rc-radius);
+  font-family: inherit;
+  font-size: 14px;
+  width: 240px;
+  outline: none;
+  transition: border var(--rc-transition);
+}
+.settings-lock .pw-input:focus { border-color: var(--rc-cyan); }
+.settings-lock .pw-input.error { border-color: var(--rc-red); animation: shake 0.4s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.settings-lock .pw-error {
+  color: var(--rc-red);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+  height: 18px;
+}
+
+/* Flow / step visualization */
+.flow-steps {
+  display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+  margin: 16px 0;
+}
+.flow-step {
+  background: var(--rc-blue);
+  color: var(--rc-white);
+  padding: 8px 16px;
+  border-radius: var(--rc-radius);
+  font-size: 12px;
+  font-weight: 600;
+}
+.flow-arrow { color: var(--rc-cyan); font-size: 18px; font-weight: 700; }
+
+/* Loading / empty states */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--rc-gray);
+}
+.empty-state .icon { font-size: 48px; margin-bottom: 12px; opacity: 0.4; }
+.empty-state h3 { font-size: 16px; font-weight: 700; color: var(--rc-dark); margin-bottom: 4px; }
+.empty-state p { font-size: 13px; max-width: 400px; margin: 0 auto; }
+.loader {
+  width: 24px; height: 24px;
+  border: 3px solid var(--rc-light-gray);
+  border-top-color: var(--rc-cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Progress bar */
+.progress-bar-wrap {
+  background: var(--rc-light-gray);
+  border-radius: 8px;
+  height: 8px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rc-blue), var(--rc-cyan));
+  border-radius: 8px;
+  transition: width 0.6s ease;
+}
+
+/* Config panel */
+.config-panel {
+  background: var(--rc-white);
+  border-radius: var(--rc-radius);
+  border: 1px solid #E0E0EA;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+.config-panel h3 { font-size: 14px; font-weight: 700; color: var(--rc-dark); margin-bottom: 12px; }
+.config-row {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 12px;
+}
+.config-row label {
+  font-size: 12px; font-weight: 600; color: var(--rc-gray);
+  min-width: 160px;
+}
+.config-row input[type="text"] {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #DDD;
+  border-radius: var(--rc-radius);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+.config-row input[type="text"]:focus { border-color: var(--rc-cyan); }
+
+/* Mobile toggle */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  bottom: 20px; right: 20px;
+  width: 48px; height: 48px;
+  background: var(--rc-blue);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 1100;
+  box-shadow: 0 4px 12px rgba(0,0,204,0.3);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 860px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .mobile-toggle { display: flex; align-items: center; justify-content: center; }
+  .header-title { display: none; }
+  .card-grid { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer {
+  background: var(--rc-blue);
+  color: var(--rc-muted-blue);
+  padding: 14px 24px;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  margin-left: var(--rc-sidebar-w);
+}
+@media (max-width: 860px) { .footer { margin-left: 0; } }
+
+/* Tab sub-nav within sections */
+.sub-tabs {
+  display: flex; gap: 4px; margin-bottom: 20px;
+  border-bottom: 2px solid var(--rc-light-gray);
+  padding-bottom: 0;
+}
+.sub-tab {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rc-gray);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all var(--rc-transition);
+}
+.sub-tab:hover { color: var(--rc-dark); }
+.sub-tab.active { color: var(--rc-blue); border-bottom-color: var(--rc-cyan); }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo">Recast<span>Software</span></div>
+    <div class="header-title">Application Workspace — Partner Technical Enablement</div>
+  </div>
+  <div class="header-right">
+    <div class="connection-badge">
+      <div class="connection-dot" id="connectionDot"></div>
+      <span id="connectionLabel">Disconnected</span>
+    </div>
+    <button class="btn-connect" id="btnSettings" onclick="navigateTo('settings')">⚙ Settings</button>
+  </div>
+</header>
+
+<!-- ===== SIDEBAR ===== -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-section-label">Overview</div>
+  <a class="nav-item active" data-section="dashboard" onclick="navigateTo('dashboard')">
+    <div class="nav-icon">◉</div> Dashboard
+  </a>
+
+  <div class="sidebar-section-label">Enablement Tracks</div>
+  <a class="nav-item" data-section="architecture" onclick="navigateTo('architecture')">
+    <div class="nav-icon">⬡</div> Architecture & Foundations
+    <div class="nav-badge" id="badge-architecture">0</div>
+  </a>
+  <a class="nav-item" data-section="identity" onclick="navigateTo('identity')">
+    <div class="nav-icon">⊕</div> Identity & Access
+    <div class="nav-badge" id="badge-identity">0</div>
+  </a>
+  <a class="nav-item" data-section="packaging" onclick="navigateTo('packaging')">
+    <div class="nav-icon">⧉</div> Packaging & Content
+    <div class="nav-badge" id="badge-packaging">0</div>
+  </a>
+  <a class="nav-item" data-section="targeting" onclick="navigateTo('targeting')">
+    <div class="nav-icon">◎</div> Targeting & Deployment
+    <div class="nav-badge" id="badge-targeting">0</div>
+  </a>
+  <a class="nav-item" data-section="integrations" onclick="navigateTo('integrations')">
+    <div class="nav-icon">⇄</div> Integrations & API
+    <div class="nav-badge" id="badge-integrations">0</div>
+  </a>
+
+  <div class="sidebar-section-label">Readiness</div>
+  <a class="nav-item" data-section="flows" onclick="navigateTo('flows')">
+    <div class="nav-icon">▶</div> Flows & Playbooks
+    <div class="nav-badge" id="badge-flows">0</div>
+  </a>
+  <a class="nav-item" data-section="labs" onclick="navigateTo('labs')">
+    <div class="nav-icon">⚗</div> Exercises & Labs
+    <div class="nav-badge" id="badge-labs">0</div>
+  </a>
+  <a class="nav-item" data-section="certification" onclick="navigateTo('certification')">
+    <div class="nav-icon">✦</div> Certification Map
+    <div class="nav-badge" id="badge-certification">0</div>
+  </a>
+
+  <div class="sidebar-section-label">Operations</div>
+  <a class="nav-item" data-section="decisions" onclick="navigateTo('decisions')">
+    <div class="nav-icon">⑂</div> Architecture Decisions
+    <div class="nav-badge" id="badge-decisions">0</div>
+  </a>
+  <a class="nav-item" data-section="gaps" onclick="navigateTo('gaps')">
+    <div class="nav-icon">⚠</div> Gaps & Open Questions
+    <div class="nav-badge" id="badge-gaps">0</div>
+  </a>
+
+  <div class="sidebar-section-label">System</div>
+  <a class="nav-item" data-section="settings" onclick="navigateTo('settings')">
+    <div class="nav-icon">⚙</div> Settings & Data Source
+  </a>
+</nav>
+
+<!-- ===== MOBILE TOGGLE ===== -->
+<button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">☰</button>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main">
+
+<!-- ────────────────── DASHBOARD ────────────────── -->
+<div class="section-panel active" id="panel-dashboard">
+  <div class="page-header">
+    <h1>Enablement Dashboard</h1>
+    <p>Real-time view of partner technical readiness across all Application Workspace competency domains.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-value" id="stat-sections">—</div><div class="stat-label">Sections</div></div>
+    <div class="stat-card"><div class="stat-value" id="stat-modules">—</div><div class="stat-label">Content Modules</div></div>
+    <div class="stat-card"><div class="stat-value" id="stat-labs">—</div><div class="stat-label">Labs & Exercises</div></div>
+    <div class="stat-card"><div class="stat-value" id="stat-certs">—</div><div class="stat-label">Cert Competencies</div></div>
+    <div class="stat-card"><div class="stat-value" id="stat-gaps">—</div><div class="stat-label">Open Gaps</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>Getting Started:</strong> Open <strong>Settings & Data Source</strong> to connect your Google Sheet. Once connected, all sections will auto-populate from your published spreadsheet data.
+  </div>
+
+  <div class="card-grid">
+    <div class="card" onclick="navigateTo('architecture')">
+      <div class="card-header"><div class="card-icon">⬡</div><div class="card-title">Architecture & Foundations</div></div>
+      <div class="card-desc">Cloud vs on-prem topology, zones, connectors, agent architecture, and platform boundaries.</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-architecture" style="width:0%"></div></div>
+    </div>
+    <div class="card" onclick="navigateTo('identity')">
+      <div class="card-header"><div class="card-icon">⊕</div><div class="card-title">Identity & Access</div></div>
+      <div class="card-desc">Entra ID integration, LDAP sync, SSO configuration, identity-driven targeting.</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-identity" style="width:0%"></div></div>
+    </div>
+    <div class="card" onclick="navigateTo('packaging')">
+      <div class="card-header"><div class="card-icon">⧉</div><div class="card-title">Packaging & Content</div></div>
+      <div class="card-desc">Setup Store, managed vs custom packages, content lifecycle, deduplication.</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-packaging" style="width:0%"></div></div>
+    </div>
+    <div class="card" onclick="navigateTo('targeting')">
+      <div class="card-header"><div class="card-icon">◎</div><div class="card-title">Targeting & Deployment</div></div>
+      <div class="card-desc">Collections, filters, conditions, deployment agents, Intune/Autopilot integration.</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-targeting" style="width:0%"></div></div>
+    </div>
+    <div class="card" onclick="navigateTo('integrations')">
+      <div class="card-header"><div class="card-icon">⇄</div><div class="card-title">Integrations & API</div></div>
+      <div class="card-desc">OData feeds, Power BI reporting, REST API, external connectors.</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-integrations" style="width:0%"></div></div>
+    </div>
+    <div class="card" onclick="navigateTo('certification')">
+      <div class="card-header"><div class="card-icon">✦</div><div class="card-title">Certification Readiness</div></div>
+      <div class="card-desc">Competency framework, validation criteria, and partner accreditation progress.</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-certification" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="data-table-wrap">
+    <div class="data-table-toolbar">
+      <h3>Master Index — All Content Items</h3>
+      <input type="text" class="search-input" placeholder="Filter master index..." oninput="filterTable('masterTable', this.value)">
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table" id="masterTable">
+        <thead>
+          <tr><th>Section</th><th>Subsection</th><th>Priority</th><th>Status</th><th>Owner</th><th>Notes</th></tr>
+        </thead>
+        <tbody id="masterTableBody">
+          <tr><td colspan="6" class="empty-state" style="padding:40px"><div class="loader"></div>Connect a data source to populate</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────── GENERIC SECTION TEMPLATE (repeated per section) ────────────────── -->
+
+<!-- ARCHITECTURE -->
+<div class="section-panel" id="panel-architecture">
+  <div class="page-header">
+    <h1>Architecture & Foundations</h1>
+    <p>Platform topology, zone design, connector architecture, and infrastructure boundaries for Application Workspace deployments.</p>
+  </div>
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchSubTab(this, 'arch-modules')">Content Modules</div>
+    <div class="sub-tab" onclick="switchSubTab(this, 'arch-objectives')">Learning Objectives</div>
+  </div>
+  <div id="arch-modules" class="sub-content">
+    <div class="data-table-wrap"><div class="data-table-toolbar"><h3>Content Modules</h3><input type="text" class="search-input" placeholder="Search..." oninput="filterTable('archModulesTable', this.value)"></div>
+    <table class="data-table" id="archModulesTable"><thead><tr><th>Module ID</th><th>Type</th><th>Title</th><th>Status</th><th>Author</th><th>Notes</th></tr></thead><tbody id="archModulesBody"><tr><td colspan="6" class="empty-state" style="padding:30px">No data — connect Google Sheet</td></tr></tbody></table></div>
+  </div>
+  <div id="arch-objectives" class="sub-content" style="display:none">
+    <div class="data-table-wrap"><div class="data-table-toolbar"><h3>Learning Objectives</h3></div>
+    <table class="data-table" id="archObjectivesTable"><thead><tr><th>ID</th><th>Objective</th><th>Type</th><th>Assessment Method</th></tr></thead><tbody id="archObjectivesBody"><tr><td colspan="4" class="empty-state" style="padding:30px">No data — connect Google Sheet</td></tr></tbody></table></div>
+  </div>
+</div>
+
+<!-- IDENTITY -->
+<div class="section-panel" id="panel-identity">
+  <div class="page-header">
+    <h1>Identity & Access</h1>
+    <p>Entra ID, LDAP, SSO integration patterns, identity source configuration, and access policy design.</p>
+  </div>
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchSubTab(this, 'id-modules')">Content Modules</div>
+    <div class="sub-tab" onclick="switchSubTab(this, 'id-objectives')">Learning Objectives</div>
+  </div>
+  <div id="id-modules" class="sub-content">
+    <div class="data-table-wrap"><table class="data-table" id="idModulesTable"><thead><tr><th>Module ID</th><th>Type</th><th>Title</th><th>Status</th><th>Author</th><th>Notes</th></tr></thead><tbody id="idModulesBody"><tr><td colspan="6" class="empty-state" style="padding:30px">No data</td></tr></tbody></table></div>
+  </div>
+  <div id="id-objectives" class="sub-content" style="display:none">
+    <div class="data-table-wrap"><table class="data-table" id="idObjectivesTable"><thead><tr><th>ID</th><th>Objective</th><th>Type</th><th>Assessment</th></tr></thead><tbody id="idObjectivesBody"><tr><td colspan="4" class="empty-state" style="padding:30px">No data</td></tr></tbody></table></div>
+  </div>
+</div>
+
+<!-- PACKAGING -->
+<div class="section-panel" id="panel-packaging">
+  <div class="page-header">
+    <h1>Packaging & Content</h1>
+    <p>Setup Store, managed vs custom packages, content lifecycle, Content Store architecture, and deduplication.</p>
+  </div>
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchSubTab(this, 'pkg-modules')">Content Modules</div>
+    <div class="sub-tab" onclick="switchSubTab(this, 'pkg-objectives')">Learning Objectives</div>
+  </div>
+  <div id="pkg-modules" class="sub-content">
+    <div class="data-table-wrap"><table class="data-table" id="pkgModulesTable"><thead><tr><th>Module ID</th><th>Type</th><th>Title</th><th>Status</th><th>Author</th><th>Notes</th></tr></thead><tbody id="pkgModulesBody"><tr><td colspan="6" class="empty-state" style="padding:30px">No data</td></tr></tbody></table></div>
+  </div>
+  <div id="pkg-objectives" class="sub-content" style="display:none">
+    <div class="data-table-wrap"><table class="data-table" id="pkgObjectivesTable"><thead><tr><th>ID</th><th>Objective</th><th>Type</th><th>Assessment</th></tr></thead><tbody id="pkgObjectivesBody"><tr><td colspan="4" class="empty-state" style="padding:30px">No data</td></tr></tbody></table></div>
+  </div>
+</div>
+
+<!-- TARGETING -->
+<div class="section-panel" id="panel-targeting">
+  <div class="page-header">
+    <h1>Targeting & Deployment</h1>
+    <p>Collections, filters, conditions, variables, agent deployment, Intune integration, and Autopilot flows.</p>
+  </div>
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchSubTab(this, 'tgt-modules')">Content Modules</div>
+    <div class="sub-tab" onclick="switchSubTab(this, 'tgt-objectives')">Learning Objectives</div>
+  </div>
+  <div id="tgt-modules" class="sub-content">
+    <div class="data-table-wrap"><table class="data-table" id="tgtModulesTable"><thead><tr><th>Module ID</th><th>Type</th><th>Title</th><th>Status</th><th>Author</th><th>Notes</th></tr></thead><tbody id="tgtModulesBody"><tr><td colspan="6" class="empty-state" style="padding:30px">No data</td></tr></tbody></table></div>
+  </div>
+  <div id="tgt-objectives" class="sub-content" style="display:none">
+    <div class="data-table-wrap"><table class="data-table" id="tgtObjectivesTable"><thead><tr><th>ID</th><th>Objective</th><th>Type</th><th>Assessment</th></tr></thead><tbody id="tgtObjectivesBody"><tr><td colspan="4" class="empty-state" style="padding:30px">No data</td></tr></tbody></table></div>
+  </div>
+</div>
+
+<!-- INTEGRATIONS -->
+<div class="section-panel" id="panel-integrations">
+  <div class="page-header">
+    <h1>Integrations & API</h1>
+    <p>OData feeds, Power BI dashboards, REST API patterns, connectors, and external system integration.</p>
+  </div>
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchSubTab(this, 'int-modules')">Content Modules</div>
+    <div class="sub-tab" onclick="switchSubTab(this, 'int-objectives')">Learning Objectives</div>
+  </div>
+  <div id="int-modules" class="sub-content">
+    <div class="data-table-wrap"><table class="data-table" id="intModulesTable"><thead><tr><th>Module ID</th><th>Type</th><th>Title</th><th>Status</th><th>Author</th><th>Notes</th></tr></thead><tbody id="intModulesBody"><tr><td colspan="6" class="empty-state" style="padding:30px">No data</td></tr></tbody></table></div>
+  </div>
+  <div id="int-objectives" class="sub-content" style="display:none">
+    <div class="data-table-wrap"><table class="data-table" id="intObjectivesTable"><thead><tr><th>ID</th><th>Objective</th><th>Type</th><th>Assessment</th></tr></thead><tbody id="intObjectivesBody"><tr><td colspan="4" class="empty-state" style="padding:30px">No data</td></tr></tbody></table></div>
+  </div>
+</div>
+
+<!-- FLOWS & PLAYBOOKS -->
+<div class="section-panel" id="panel-flows">
+  <div class="page-header">
+    <h1>Flows & Playbooks</h1>
+    <p>End-to-end implementation flows, partner onboarding playbooks, and repeatable deployment sequences.</p>
+  </div>
+  <div class="callout">
+    Flows follow the canonical pattern: <strong>Identity → Package → Targeting → Deployment → Validation</strong>. Each flow below maps directly to a partner delivery scenario.
+  </div>
+  <div id="flowsContainer">
+    <div class="empty-state"><div class="icon">▶</div><h3>No Flows Loaded</h3><p>Connect your Google Sheet to load playbook data.</p></div>
+  </div>
+</div>
+
+<!-- LABS -->
+<div class="section-panel" id="panel-labs">
+  <div class="page-header">
+    <h1>Exercises & Labs</h1>
+    <p>Hands-on scenarios for validating competency across architecture, identity, packaging, and deployment domains.</p>
+  </div>
+  <div class="data-table-wrap">
+    <div class="data-table-toolbar"><h3>Lab Scenarios</h3><input type="text" class="search-input" placeholder="Filter labs..." oninput="filterTable('labsTable', this.value)"></div>
+    <table class="data-table" id="labsTable">
+      <thead><tr><th>ID</th><th>Section</th><th>Scenario</th><th>Task</th><th>Expected Outcome</th><th>Difficulty</th></tr></thead>
+      <tbody id="labsBody"><tr><td colspan="6" class="empty-state" style="padding:40px">No data</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CERTIFICATION -->
+<div class="section-panel" id="panel-certification">
+  <div class="page-header">
+    <h1>Certification Mapping</h1>
+    <p>Competency framework with required skills, validation methods, and accreditation readiness tracking.</p>
+  </div>
+  <div class="data-table-wrap">
+    <div class="data-table-toolbar"><h3>Competency Matrix</h3><input type="text" class="search-input" placeholder="Filter competencies..." oninput="filterTable('certTable', this.value)"></div>
+    <table class="data-table" id="certTable">
+      <thead><tr><th>ID</th><th>Section</th><th>Skill</th><th>Required</th><th>Validation Method</th><th>Notes</th></tr></thead>
+      <tbody id="certBody"><tr><td colspan="6" class="empty-state" style="padding:40px">No data</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DECISIONS -->
+<div class="section-panel" id="panel-decisions">
+  <div class="page-header">
+    <h1>Architecture Decisions</h1>
+    <p>Decision trees for critical deployment choices — when to choose Option A vs Option B based on customer context.</p>
+  </div>
+  <div id="decisionsContainer">
+    <div class="empty-state"><div class="icon">⑂</div><h3>No Decisions Loaded</h3><p>Connect your Google Sheet to load architecture decision data.</p></div>
+  </div>
+</div>
+
+<!-- GAPS -->
+<div class="section-panel" id="panel-gaps">
+  <div class="page-header">
+    <h1>Gaps & Open Questions</h1>
+    <p>Tracking unresolved enablement gaps, missing documentation, and items requiring Recast partner manager escalation.</p>
+  </div>
+  <div class="data-table-wrap">
+    <div class="data-table-toolbar"><h3>Open Items</h3><input type="text" class="search-input" placeholder="Filter gaps..." oninput="filterTable('gapsTable', this.value)"></div>
+    <table class="data-table" id="gapsTable">
+      <thead><tr><th>Gap ID</th><th>Section</th><th>Description</th><th>Impact</th><th>Owner</th><th>Status</th></tr></thead>
+      <tbody id="gapsBody"><tr><td colspan="6" class="empty-state" style="padding:40px">No data</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ────────────────── SETTINGS ────────────────── -->
+<div class="section-panel" id="panel-settings">
+  <div class="page-header">
+    <h1>Settings & Data Source</h1>
+    <p>Connect this portal to your published Google Sheet to load all enablement content dynamically.</p>
+  </div>
+
+  <!-- PASSWORD GATE -->
+  <div class="settings-lock" id="settingsLock">
+    <div class="lock-icon">🔒</div>
+    <h2>Authentication Required</h2>
+    <p>This section is restricted to portal administrators. Enter the access password to continue.</p>
+    <div class="pw-row">
+      <input type="password" class="pw-input" id="pwInput" placeholder="Enter password" onkeydown="if(event.key==='Enter')unlockSettings()">
+      <button class="btn-connect" onclick="unlockSettings()">Unlock</button>
+    </div>
+    <div class="pw-error" id="pwError"></div>
+  </div>
+
+  <!-- SETTINGS CONTENT (hidden until authenticated) -->
+  <div id="settingsContent" style="display:none;">
+
+  <div class="config-panel">
+    <h3>Google Sheets Connection</h3>
+    <div class="callout">
+      <strong>Setup Instructions:</strong><br>
+      1. Open your Google Sheet (the partner playbook workbook).<br>
+      2. Go to <strong>File → Share → Publish to the web</strong>.<br>
+      3. Select <strong>"Entire Document"</strong> and format <strong>"Comma-separated values (.csv)"</strong>.<br>
+      4. Click <strong>Publish</strong> and copy the resulting URL.<br>
+      5. Paste the base Spreadsheet ID below — the portal will fetch each tab by GID automatically.<br><br>
+      <strong>Alternatively</strong>, paste the full published URL and the portal will extract the ID.
+    </div>
+    <div class="config-row">
+      <label>Spreadsheet ID or URL:</label>
+      <input type="text" id="sheetIdInput" placeholder="e.g., 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms">
+    </div>
+    <div class="config-row">
+      <label>API Key (optional):</label>
+      <input type="text" id="apiKeyInput" placeholder="AIza... (for private sheets via Sheets API v4)">
+    </div>
+    <div style="display:flex; gap:12px; margin-top:16px;">
+      <button class="btn-connect" onclick="saveConfig()">Save & Connect</button>
+      <button class="btn-connect" style="background:var(--rc-gray)" onclick="testConnection()">Test Connection</button>
+      <button class="btn-connect" style="background:var(--rc-red)" onclick="clearConfig()">Disconnect</button>
+    </div>
+    <div id="connectionLog" style="margin-top:16px; font-size:12px; color:var(--rc-gray); font-family:monospace; white-space:pre-wrap;"></div>
+  </div>
+
+  <div class="config-panel">
+    <h3>Tab-to-GID Mapping</h3>
+    <div class="callout warn">
+      Google Sheets assigns each tab a numeric GID. The first tab is always <strong>0</strong>. To find GIDs for other tabs, open each tab in your browser and look at the URL: <code>#gid=XXXXXXX</code>. Update the values below to match your sheet.
+    </div>
+    <div class="config-row"><label>Master Index (GID):</label><input type="text" class="gid-input" data-tab="masterIndex" value="0"></div>
+    <div class="config-row"><label>Sections (GID):</label><input type="text" class="gid-input" data-tab="sections" value=""></div>
+    <div class="config-row"><label>Subsections (GID):</label><input type="text" class="gid-input" data-tab="subsections" value=""></div>
+    <div class="config-row"><label>Content Modules (GID):</label><input type="text" class="gid-input" data-tab="contentModules" value=""></div>
+    <div class="config-row"><label>Learning Objectives (GID):</label><input type="text" class="gid-input" data-tab="learningObjectives" value=""></div>
+    <div class="config-row"><label>Exercises & Labs (GID):</label><input type="text" class="gid-input" data-tab="exercises" value=""></div>
+    <div class="config-row"><label>Certification Mapping (GID):</label><input type="text" class="gid-input" data-tab="certification" value=""></div>
+    <div class="config-row"><label>Flows & Playbooks (GID):</label><input type="text" class="gid-input" data-tab="flows" value=""></div>
+    <div class="config-row"><label>Architecture Decisions (GID):</label><input type="text" class="gid-input" data-tab="decisions" value=""></div>
+    <div class="config-row"><label>Gaps & Open Questions (GID):</label><input type="text" class="gid-input" data-tab="gaps" value=""></div>
+    <div style="margin-top:12px;">
+      <button class="btn-connect" onclick="saveGids()">Save GID Mapping</button>
+    </div>
+  </div>
+
+  <div class="config-panel">
+    <h3>Quick Reference — Sheet Schema</h3>
+    <p style="font-size:12px; color:var(--rc-gray); margin-bottom:12px;">Your Google Sheet must contain these tabs and column headers for the portal to render correctly.</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Tab Name</th><th>Required Columns</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Master Index</strong></td><td>Section ID, Section Name, Subsection ID, Subsection Name, Priority Tier, Status, Owner, Notes</td></tr>
+          <tr><td><strong>Sections</strong></td><td>Section ID, Section Name, Description, Training Priority, Dependencies, Notes</td></tr>
+          <tr><td><strong>Subsections</strong></td><td>Subsection ID, Section ID, Subsection Name, Description, Learning Objective, Notes</td></tr>
+          <tr><td><strong>Content Modules</strong></td><td>Module ID, Section ID, Subsection ID, Content Type, Title, Draft Status, Author, Notes</td></tr>
+          <tr><td><strong>Learning Objectives</strong></td><td>Objective ID, Section ID, Subsection ID, Objective Description, Type, Assessment Method</td></tr>
+          <tr><td><strong>Exercises & Labs</strong></td><td>Exercise ID, Section ID, Subsection ID, Scenario, Task Description, Expected Outcome, Difficulty, Notes</td></tr>
+          <tr><td><strong>Certification Mapping</strong></td><td>Competency ID, Section ID, Subsection ID, Skill Description, Required, Validation Method, Notes</td></tr>
+          <tr><td><strong>Flows & Playbooks</strong></td><td>Flow ID, Flow Name, Related Section, Step Order, Step Description, Dependencies, Notes</td></tr>
+          <tr><td><strong>Architecture Decisions</strong></td><td>Decision ID, Topic, Option A, Option B, When to Use A, When to Use B, Notes</td></tr>
+          <tr><td><strong>Gaps & Open Questions</strong></td><td>Gap ID, Section ID, Description, Impact, Owner, Status</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  </div><!-- end settingsContent -->
+</div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <span>Recast Software | Application Workspace Partner Enablement Portal | v1.0</span>
+  <span id="footerTimestamp"></span>
+</footer>
+
+<!-- ===== JAVASCRIPT ENGINE ===== -->
+<script>
+/* =========================================================
+   STATE
+   ========================================================= */
+const STATE = {
+  sheetId: localStorage.getItem('aw_sheetId') || '',
+  apiKey: localStorage.getItem('aw_apiKey') || '',
+  gids: JSON.parse(localStorage.getItem('aw_gids') || '{}'),
+  data: {},
+  currentSection: 'dashboard'
+};
+
+// Section-to-sectionID mapping for content modules
+const SECTION_MAP = {
+  'architecture': ['SEC-001', 'SEC001', 'Architecture', 'architecture'],
+  'identity':     ['SEC-002', 'SEC002', 'Identity', 'identity'],
+  'packaging':    ['SEC-003', 'SEC003', 'Packaging', 'packaging'],
+  'targeting':    ['SEC-004', 'SEC004', 'Targeting', 'targeting'],
+  'integrations': ['SEC-005', 'SEC005', 'Integrations', 'integrations', 'API']
+};
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+function navigateTo(section) {
+  STATE.currentSection = section;
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const panel = document.getElementById('panel-' + section);
+  if (panel) panel.classList.add('active');
+  const navItem = document.querySelector(`.nav-item[data-section="${section}"]`);
+  if (navItem) navItem.classList.add('active');
+  // Close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function switchSubTab(el, contentId) {
+  const parent = el.closest('.section-panel');
+  parent.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+  parent.querySelectorAll('.sub-content').forEach(c => c.style.display = 'none');
+  el.classList.add('active');
+  document.getElementById(contentId).style.display = 'block';
+}
+
+/* =========================================================
+   TABLE FILTER
+   ========================================================= */
+function filterTable(tableId, query) {
+  const table = document.getElementById(tableId);
+  if (!table) return;
+  const rows = table.querySelectorAll('tbody tr');
+  const q = query.toLowerCase();
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+
+/* =========================================================
+   GOOGLE SHEETS DATA LAYER
+   ========================================================= */
+
+// Parse a Google Sheet published CSV URL or extract spreadsheet ID
+function extractSheetId(input) {
+  if (!input) return '';
+  // Full URL: https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/...
+  const urlMatch = input.match(/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  if (urlMatch) return urlMatch[1];
+  // Just the ID
+  if (/^[a-zA-Z0-9_-]{20,}$/.test(input.trim())) return input.trim();
+  return input.trim();
+}
+
+// Fetch a single tab as CSV via published-to-web URL
+async function fetchTabCSV(sheetId, gid) {
+  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`;
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(`HTTP ${resp.status} for gid=${gid}`);
+  return await resp.text();
+}
+
+// Fetch via Sheets API v4 (if API key provided)
+async function fetchTabAPI(sheetId, tabName, apiKey) {
+  const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${encodeURIComponent(tabName)}?key=${apiKey}`;
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(`API ${resp.status} for ${tabName}`);
+  const json = await resp.json();
+  return json.values || [];
+}
+
+// Parse CSV text into array of objects (first row = headers)
+function parseCSV(csvText) {
+  const lines = [];
+  let current = '';
+  let inQuotes = false;
+  for (let i = 0; i < csvText.length; i++) {
+    const ch = csvText[i];
+    if (ch === '"') {
+      if (inQuotes && csvText[i + 1] === '"') { current += '"'; i++; }
+      else { inQuotes = !inQuotes; }
+    } else if (ch === ',' && !inQuotes) {
+      lines.push(current); current = '';
+    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+      if (ch === '\r' && csvText[i + 1] === '\n') i++;
+      lines.push(current); current = '§ROW§';
+    } else {
+      current += ch;
+    }
+  }
+  lines.push(current);
+  // Split into rows
+  const rows = [];
+  let row = [];
+  for (const cell of lines) {
+    if (cell === '§ROW§') { if (row.length) rows.push(row); row = []; }
+    else { row.push(cell.startsWith('§ROW§') ? cell.slice(5) : cell); }
+  }
+  if (row.length) rows.push(row);
+  if (!rows.length) return [];
+  const headers = rows[0].map(h => h.trim());
+  return rows.slice(1).filter(r => r.some(c => c.trim())).map(r => {
+    const obj = {};
+    headers.forEach((h, i) => { obj[h] = (r[i] || '').trim(); });
+    return obj;
+  });
+}
+
+// Master fetch — loads all tabs
+async function fetchAllData() {
+  const log = document.getElementById('connectionLog');
+  const dot = document.getElementById('connectionDot');
+  const label = document.getElementById('connectionLabel');
+  log.textContent = '';
+
+  if (!STATE.sheetId) {
+    log.textContent = '✗ No Spreadsheet ID configured.';
+    return;
+  }
+
+  const tabNames = ['masterIndex','sections','subsections','contentModules','learningObjectives','exercises','certification','flows','decisions','gaps'];
+  const sheetTabNames = ['Master Index','Sections','Subsections','Content Modules','Learning Objectives','Exercises & Labs','Certification Mapping','Flows & Playbooks','Architecture Decisions','Gaps & Open Questions'];
+  let successCount = 0;
+
+  for (let i = 0; i < tabNames.length; i++) {
+    const key = tabNames[i];
+    const gid = STATE.gids[key];
+    try {
+      let data;
+      if (STATE.apiKey) {
+        log.textContent += `⏳ Fetching "${sheetTabNames[i]}" via API...\n`;
+        const values = await fetchTabAPI(STATE.sheetId, sheetTabNames[i], STATE.apiKey);
+        if (values.length > 1) {
+          const headers = values[0];
+          data = values.slice(1).map(row => {
+            const obj = {};
+            headers.forEach((h, idx) => { obj[h] = (row[idx] || '').trim(); });
+            return obj;
+          });
+        } else { data = []; }
+      } else if (gid !== undefined && gid !== '') {
+        log.textContent += `⏳ Fetching "${sheetTabNames[i]}" (GID: ${gid})...\n`;
+        const csv = await fetchTabCSV(STATE.sheetId, gid);
+        data = parseCSV(csv);
+      } else {
+        log.textContent += `⚠ Skipped "${sheetTabNames[i]}" — no GID set\n`;
+        continue;
+      }
+      STATE.data[key] = data;
+      log.textContent += `✓ ${sheetTabNames[i]}: ${data.length} rows\n`;
+      successCount++;
+    } catch (err) {
+      log.textContent += `✗ ${sheetTabNames[i]}: ${err.message}\n`;
+      STATE.data[key] = [];
+    }
+  }
+
+  if (successCount > 0) {
+    dot.classList.add('connected');
+    label.textContent = `Connected (${successCount} tabs)`;
+    renderAll();
+  } else {
+    dot.classList.remove('connected');
+    label.textContent = 'Connection Failed';
+  }
+}
+
+/* =========================================================
+   RENDERING ENGINE
+   ========================================================= */
+function renderAll() {
+  renderMasterIndex();
+  renderSectionModules();
+  renderLabs();
+  renderCertification();
+  renderFlows();
+  renderDecisions();
+  renderGaps();
+  renderStats();
+}
+
+function esc(str) {
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
+
+function statusBadge(status) {
+  const s = (status || '').toLowerCase();
+  if (s.includes('ready') || s.includes('complete')) return `<span class="badge badge-ready">${esc(status)}</span>`;
+  if (s.includes('draft')) return `<span class="badge badge-draft">${esc(status)}</span>`;
+  if (s.includes('progress')) return `<span class="badge badge-inprogress">${esc(status)}</span>`;
+  if (s.includes('gap') || s.includes('block') || s.includes('open')) return `<span class="badge badge-gap">${esc(status)}</span>`;
+  return esc(status);
+}
+
+function priorityBadge(tier) {
+  const t = (tier || '').toLowerCase();
+  if (t.includes('1') || t.includes('high') || t.includes('critical')) return `<span class="badge badge-tier1">P1</span>`;
+  if (t.includes('2') || t.includes('med')) return `<span class="badge badge-tier2">P2</span>`;
+  return `<span class="badge badge-tier3">P3</span>`;
+}
+
+// Master Index
+function renderMasterIndex() {
+  const data = STATE.data.masterIndex || [];
+  const tbody = document.getElementById('masterTableBody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty-state" style="padding:30px">No rows in Master Index</td></tr>'; return; }
+  tbody.innerHTML = data.map(r => `<tr>
+    <td><strong>${esc(r['Section Name'] || r['Section ID'])}</strong></td>
+    <td>${esc(r['Subsection Name'] || r['Subsection ID'])}</td>
+    <td>${priorityBadge(r['Priority Tier'])}</td>
+    <td>${statusBadge(r['Status'])}</td>
+    <td>${esc(r['Owner'])}</td>
+    <td>${esc(r['Notes'])}</td>
+  </tr>`).join('');
+}
+
+// Content Modules → split by section
+function renderSectionModules() {
+  const modules = STATE.data.contentModules || [];
+  const objectives = STATE.data.learningObjectives || [];
+
+  const sectionPanels = {
+    'architecture': { mod: 'archModulesBody', obj: 'archObjectivesBody' },
+    'identity':     { mod: 'idModulesBody',   obj: 'idObjectivesBody' },
+    'packaging':    { mod: 'pkgModulesBody',  obj: 'pkgObjectivesBody' },
+    'targeting':    { mod: 'tgtModulesBody',  obj: 'tgtObjectivesBody' },
+    'integrations': { mod: 'intModulesBody',  obj: 'intObjectivesBody' }
+  };
+
+  Object.entries(sectionPanels).forEach(([section, ids]) => {
+    const matchKeys = SECTION_MAP[section] || [];
+    const sectionModules = modules.filter(m => matchKeys.some(k =>
+      (m['Section ID'] || '').toLowerCase().includes(k.toLowerCase()) ||
+      (m['Subsection ID'] || '').toLowerCase().includes(k.toLowerCase())
+    ));
+    const sectionObjectives = objectives.filter(o => matchKeys.some(k =>
+      (o['Section ID'] || '').toLowerCase().includes(k.toLowerCase())
+    ));
+
+    const modBody = document.getElementById(ids.mod);
+    const objBody = document.getElementById(ids.obj);
+
+    if (sectionModules.length) {
+      modBody.innerHTML = sectionModules.map(m => `<tr>
+        <td>${esc(m['Module ID'])}</td>
+        <td>${esc(m['Content Type'])}</td>
+        <td><strong>${esc(m['Title'])}</strong></td>
+        <td>${statusBadge(m['Draft Status'])}</td>
+        <td>${esc(m['Author'])}</td>
+        <td>${esc(m['Notes'])}</td>
+      </tr>`).join('');
+    } else {
+      modBody.innerHTML = `<tr><td colspan="6" style="padding:20px; text-align:center; color:var(--rc-gray)">No modules mapped to this section yet</td></tr>`;
+    }
+
+    if (sectionObjectives.length) {
+      objBody.innerHTML = sectionObjectives.map(o => `<tr>
+        <td>${esc(o['Objective ID'])}</td>
+        <td>${esc(o['Objective Description'])}</td>
+        <td>${esc(o['Type (Knowledge/Skill)'] || o['Type'])}</td>
+        <td>${esc(o['Assessment Method'])}</td>
+      </tr>`).join('');
+    } else {
+      objBody.innerHTML = `<tr><td colspan="4" style="padding:20px; text-align:center; color:var(--rc-gray)">No learning objectives mapped yet</td></tr>`;
+    }
+
+    // Update sidebar badge
+    const badge = document.getElementById('badge-' + section);
+    if (badge) badge.textContent = sectionModules.length;
+  });
+}
+
+// Labs
+function renderLabs() {
+  const data = STATE.data.exercises || [];
+  const tbody = document.getElementById('labsBody');
+  const badge = document.getElementById('badge-labs');
+  if (badge) badge.textContent = data.length;
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty-state" style="padding:30px">No lab exercises loaded</td></tr>'; return; }
+  tbody.innerHTML = data.map(r => `<tr>
+    <td>${esc(r['Exercise ID'])}</td>
+    <td>${esc(r['Section ID'])}</td>
+    <td><strong>${esc(r['Scenario'])}</strong></td>
+    <td>${esc(r['Task Description'])}</td>
+    <td>${esc(r['Expected Outcome'])}</td>
+    <td>${statusBadge(r['Difficulty'])}</td>
+  </tr>`).join('');
+}
+
+// Certification
+function renderCertification() {
+  const data = STATE.data.certification || [];
+  const tbody = document.getElementById('certBody');
+  const badge = document.getElementById('badge-certification');
+  if (badge) badge.textContent = data.length;
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty-state" style="padding:30px">No competency data loaded</td></tr>'; return; }
+  tbody.innerHTML = data.map(r => `<tr>
+    <td>${esc(r['Competency ID'])}</td>
+    <td>${esc(r['Section ID'])}</td>
+    <td><strong>${esc(r['Skill Description'])}</strong></td>
+    <td>${r['Required (Y/N)'] === 'Y' ? '<span class="badge badge-tier1">Required</span>' : '<span class="badge badge-tier3">Optional</span>'}</td>
+    <td>${esc(r['Validation Method'])}</td>
+    <td>${esc(r['Notes'])}</td>
+  </tr>`).join('');
+}
+
+// Flows & Playbooks — rendered as visual flow cards
+function renderFlows() {
+  const data = STATE.data.flows || [];
+  const container = document.getElementById('flowsContainer');
+  const badge = document.getElementById('badge-flows');
+
+  // Group by Flow ID
+  const grouped = {};
+  data.forEach(r => {
+    const id = r['Flow ID'] || 'unknown';
+    if (!grouped[id]) grouped[id] = { name: r['Flow Name'], section: r['Related Section'], steps: [] };
+    grouped[id].steps.push(r);
+  });
+
+  const flowIds = Object.keys(grouped);
+  if (badge) badge.textContent = flowIds.length;
+
+  if (!flowIds.length) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">▶</div><h3>No Flows Loaded</h3><p>Connect your Google Sheet to load playbook data.</p></div>';
+    return;
+  }
+
+  container.innerHTML = flowIds.map(id => {
+    const flow = grouped[id];
+    flow.steps.sort((a, b) => parseInt(a['Step Order'] || 0) - parseInt(b['Step Order'] || 0));
+    const stepsHtml = flow.steps.map((s, i) =>
+      `<div class="flow-step">${esc(s['Step Description'])}</div>${i < flow.steps.length - 1 ? '<div class="flow-arrow">→</div>' : ''}`
+    ).join('');
+    return `<div class="card" style="margin-bottom:16px">
+      <div class="card-header"><div class="card-icon">▶</div><div><div class="card-title">${esc(flow.name)}</div><div style="font-size:11px;color:var(--rc-gray)">${esc(id)} · ${esc(flow.section)}</div></div></div>
+      <div class="flow-steps">${stepsHtml}</div>
+    </div>`;
+  }).join('');
+}
+
+// Decisions — rendered as comparison cards
+function renderDecisions() {
+  const data = STATE.data.decisions || [];
+  const container = document.getElementById('decisionsContainer');
+  const badge = document.getElementById('badge-decisions');
+  if (badge) badge.textContent = data.length;
+
+  if (!data.length) {
+    container.innerHTML = '<div class="empty-state"><div class="icon">⑂</div><h3>No Decisions Loaded</h3><p>Connect your Google Sheet to load architecture decision data.</p></div>';
+    return;
+  }
+
+  container.innerHTML = data.map(r => `<div class="card" style="margin-bottom:16px">
+    <div class="card-header"><div class="card-icon">⑂</div><div class="card-title">${esc(r['Topic'])}</div></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px;">
+      <div style="background:var(--rc-quote-bg); padding:14px; border-radius:var(--rc-radius); border-left:3px solid var(--rc-blue)">
+        <div style="font-size:11px;font-weight:700;color:var(--rc-blue);text-transform:uppercase;margin-bottom:4px">Option A</div>
+        <div style="font-size:13px;font-weight:600;color:var(--rc-dark);margin-bottom:6px">${esc(r['Option A'])}</div>
+        <div style="font-size:12px;color:var(--rc-gray)"><strong>When:</strong> ${esc(r['When to Use A'])}</div>
+      </div>
+      <div style="background:#FFF8F0; padding:14px; border-radius:var(--rc-radius); border-left:3px solid var(--rc-amber)">
+        <div style="font-size:11px;font-weight:700;color:var(--rc-amber);text-transform:uppercase;margin-bottom:4px">Option B</div>
+        <div style="font-size:13px;font-weight:600;color:var(--rc-dark);margin-bottom:6px">${esc(r['Option B'])}</div>
+        <div style="font-size:12px;color:var(--rc-gray)"><strong>When:</strong> ${esc(r['When to Use B'])}</div>
+      </div>
+    </div>
+    ${r['Notes'] ? `<div style="margin-top:10px;font-size:12px;color:var(--rc-gray)"><strong>Notes:</strong> ${esc(r['Notes'])}</div>` : ''}
+  </div>`).join('');
+}
+
+// Gaps
+function renderGaps() {
+  const data = STATE.data.gaps || [];
+  const tbody = document.getElementById('gapsBody');
+  const badge = document.getElementById('badge-gaps');
+  if (badge) badge.textContent = data.length;
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty-state" style="padding:30px">No open gaps — looking good!</td></tr>'; return; }
+  tbody.innerHTML = data.map(r => `<tr>
+    <td>${esc(r['Gap ID'])}</td>
+    <td>${esc(r['Section ID'])}</td>
+    <td><strong>${esc(r['Description'])}</strong></td>
+    <td>${statusBadge(r['Impact'])}</td>
+    <td>${esc(r['Owner'])}</td>
+    <td>${statusBadge(r['Status'])}</td>
+  </tr>`).join('');
+}
+
+// Dashboard stats
+function renderStats() {
+  const sec = (STATE.data.sections || []).length || Object.keys(SECTION_MAP).length;
+  const mod = (STATE.data.contentModules || []).length;
+  const lab = (STATE.data.exercises || []).length;
+  const cert = (STATE.data.certification || []).length;
+  const gap = (STATE.data.gaps || []).length;
+
+  document.getElementById('stat-sections').textContent = sec;
+  document.getElementById('stat-modules').textContent = mod;
+  document.getElementById('stat-labs').textContent = lab;
+  document.getElementById('stat-certs').textContent = cert;
+  document.getElementById('stat-gaps').textContent = gap;
+
+  // Rough progress based on module readiness
+  const modules = STATE.data.contentModules || [];
+  Object.entries(SECTION_MAP).forEach(([section, keys]) => {
+    const sectionMods = modules.filter(m => keys.some(k => (m['Section ID'] || '').toLowerCase().includes(k.toLowerCase())));
+    const ready = sectionMods.filter(m => (m['Draft Status'] || '').toLowerCase().includes('ready') || (m['Draft Status'] || '').toLowerCase().includes('complete'));
+    const pct = sectionMods.length ? Math.round((ready.length / sectionMods.length) * 100) : 0;
+    const bar = document.getElementById('prog-' + section);
+    if (bar) bar.style.width = pct + '%';
+  });
+}
+
+/* =========================================================
+   SETTINGS PASSWORD GATE
+   ========================================================= */
+const SETTINGS_PW_HASH = 'Recast2026';
+
+function unlockSettings() {
+  const input = document.getElementById('pwInput');
+  const error = document.getElementById('pwError');
+  if (input.value === SETTINGS_PW_HASH) {
+    sessionStorage.setItem('aw_settings_unlocked', 'true');
+    showSettingsContent();
+    input.value = '';
+    error.textContent = '';
+  } else {
+    input.classList.add('error');
+    error.textContent = 'Incorrect password. Contact your portal administrator.';
+    setTimeout(() => input.classList.remove('error'), 500);
+  }
+}
+
+function showSettingsContent() {
+  document.getElementById('settingsLock').style.display = 'none';
+  document.getElementById('settingsContent').style.display = 'block';
+}
+
+function checkSettingsAuth() {
+  if (sessionStorage.getItem('aw_settings_unlocked') === 'true') {
+    showSettingsContent();
+  }
+}
+
+/* =========================================================
+   CONFIG MANAGEMENT
+   ========================================================= */
+function saveConfig() {
+  const raw = document.getElementById('sheetIdInput').value;
+  STATE.sheetId = extractSheetId(raw);
+  STATE.apiKey = document.getElementById('apiKeyInput').value.trim();
+  localStorage.setItem('aw_sheetId', STATE.sheetId);
+  localStorage.setItem('aw_apiKey', STATE.apiKey);
+  document.getElementById('connectionLog').textContent = `Saved. Sheet ID: ${STATE.sheetId}\nFetching data...\n`;
+  fetchAllData();
+}
+
+function testConnection() {
+  const raw = document.getElementById('sheetIdInput').value;
+  STATE.sheetId = extractSheetId(raw);
+  STATE.apiKey = document.getElementById('apiKeyInput').value.trim();
+  document.getElementById('connectionLog').textContent = `Testing connection to: ${STATE.sheetId}\n`;
+  fetchAllData();
+}
+
+function clearConfig() {
+  STATE.sheetId = '';
+  STATE.apiKey = '';
+  STATE.data = {};
+  localStorage.removeItem('aw_sheetId');
+  localStorage.removeItem('aw_apiKey');
+  document.getElementById('sheetIdInput').value = '';
+  document.getElementById('apiKeyInput').value = '';
+  document.getElementById('connectionDot').classList.remove('connected');
+  document.getElementById('connectionLabel').textContent = 'Disconnected';
+  document.getElementById('connectionLog').textContent = 'Disconnected. All data cleared.\n';
+  renderAll();
+}
+
+function saveGids() {
+  const inputs = document.querySelectorAll('.gid-input');
+  inputs.forEach(input => {
+    const tab = input.dataset.tab;
+    const val = input.value.trim();
+    if (val) STATE.gids[tab] = val;
+  });
+  localStorage.setItem('aw_gids', JSON.stringify(STATE.gids));
+  document.getElementById('connectionLog').textContent = 'GID mapping saved.\n' + JSON.stringify(STATE.gids, null, 2);
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init() {
+  // Restore saved config to UI
+  document.getElementById('sheetIdInput').value = STATE.sheetId;
+  document.getElementById('apiKeyInput').value = STATE.apiKey;
+
+  // Restore GIDs
+  document.querySelectorAll('.gid-input').forEach(input => {
+    const tab = input.dataset.tab;
+    if (STATE.gids[tab]) input.value = STATE.gids[tab];
+  });
+
+  // Footer timestamp
+  document.getElementById('footerTimestamp').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  // Check settings auth
+  checkSettingsAuth();
+
+  // Auto-fetch if configured
+  if (STATE.sheetId) {
+    fetchAllData();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
